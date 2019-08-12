@@ -14,6 +14,8 @@
   (merge-pathnames "dexador/" (translate-logical-pathname "EXTERN:")))
 (defvar *dexador-binary-dir* (binary-directory *dexador-source-dir*))
 
+;; (pushnew :jcma-libs *features*)
+
 (mk:defsystem :dexador
   :source-pathname *dexador-source-dir*
   :binary-pathname *dexador-binary-dir*
@@ -29,7 +31,8 @@
                "cl-cookie"
                "trivial-mimes"
                "chipz"
-               "cl-base64"
+	       (:feature :jcma-libs :jcma-base64)
+	       (:feature (:not :jcma-libs) :cl-base64)
 
 	       "usocket"
 	       #+windows  "winhttp"
