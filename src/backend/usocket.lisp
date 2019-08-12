@@ -59,6 +59,7 @@
                 :url-encode
                 :url-encode-params
                 :merge-uris)
+  #-jcma-libs
   (:import-from :cl-base64
                 :string-to-base64-string)
   #-dexador-no-ssl
@@ -281,6 +282,10 @@
     (force-output stream)
     (read-until-crlf*2 stream)
     stream))
+
+#+jcma-libs
+(defun string-to-base64-string (string)
+  (jcma-b64:base64-encode-vector string :return-type 'string))
 
 (defun make-proxy-authorization (uri)
   (let ((proxy-auth (quri:uri-userinfo uri)))
