@@ -62,6 +62,10 @@
   #-jcma-libs
   (:import-from :cl-base64
                 :string-to-base64-string)
+  (:import-from :chipz
+                :make-decompressing-stream
+                :decompress
+                :make-dstate)
   #-dexador-no-ssl
   (:import-from :cl+ssl
                 :with-global-context
