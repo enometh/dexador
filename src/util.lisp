@@ -81,7 +81,7 @@
 
 (eval-when (:compile-toplevel :load-toplevel :execute)
   (defparameter *dexador-version*
-    (asdf:component-version (asdf:find-system :dexador)))
+    "0.9.15")
 
   (defparameter *default-user-agent*
     (format nil "Dexador/~A (~A~@[ ~A~]); ~A;~@[ ~A~]"
