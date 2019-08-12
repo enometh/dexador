@@ -1,0 +1,80 @@
+;;; -*- Mode: LISP; Package: :cl-user; BASE: 10; Syntax: ANSI-Common-Lisp; -*-
+;;;
+;;;   Time-stamp: <>
+;;;   Touched: Sun Aug 11 21:49:24 2019 +0530 <enometh@net.meer>
+;;;   Bugs-To: enometh@net.meer
+;;;   Status: Experimental.  Do not redistribute
+;;;   Copyright (C) 2019 Madhu.  All Rights Reserved.
+;;;
+;;; https://github.com/fukamachi/dexador.git
+;;;
+(in-package "CL-USER")
+
+(defvar *dexador-source-dir*
+  (merge-pathnames "dexador/" (translate-logical-pathname "EXTERN:")))
+(defvar *dexador-binary-dir* (binary-directory *dexador-source-dir*))
+
+(mk:defsystem :dexador
+  :source-pathname *dexador-source-dir*
+  :binary-pathname *dexador-binary-dir*
+  :source-extension "lisp"
+  :depends-on ("fast-http"
+               "quri"
+               "fast-io"
+               "babel"
+               "trivial-gray-streams"
+	       "trivial-garbage"
+               "chunga"
+               "cl-ppcre"
+               "cl-cookie"
+               "trivial-mimes"
+               "chipz"
+               "cl-base64"
+
+	       "usocket"
+	       #+windows  "winhttp"
+	       #+windows  "flexi-streams"
+               #+(and (not windows) (not :dexador-no-ssl)) "cl+ssl"
+               "bordeaux-threads"
+               "alexandria"
+	       "uiop")			;3.1.1
+  :components ((:module "src"
+                :components
+                ((:file "dexador" :depends-on ("backend" "error" "restarts"))
+                 (:file "encoding")
+                 (:file "connection-cache")
+                 (:file "decoding-stream")
+                 (:file "keep-alive-stream")
+                 (:file "body" :depends-on ("encoding" "decoding-stream" "util"))
+                 (:file "error")
+		 (:file "restarts")
+                 (:file "util")
+                 (:module "backend"
+                  :depends-on ("encoding" "connection-cache" "decoding-stream" "keep-alive-stream" "body" "error" "restarts" "util")
+                  :components
+                  ((:file "usocket" :if-feature (:not :windows))
+		   (:file "winhttp" :if-feature :windows)))))))
+
+#+nil
+(mk:oos :dexador :load :compile-during-load t)
+
+
+(mk:defsystem "dexador-test"
+  :source-pathname *dexador-source-dir*
+  :binary-pathname *dexador-binary-dir*
+  :source-extension "lisp"
+  :depends-on ("dexador"
+               "rove"
+               "lack-request"
+               "clack-test"
+               "babel"
+               "cl-cookie")
+  :components ((:module "t"
+                :components
+                ((:file "dexador")))))
+
+#+nil
+(mk:oos :dexador-test :load :compile-during-load t)
+
+#+nil
+(rove:run :dexador-test)
