@@ -475,7 +475,11 @@ keeping the auth scheme so the output is still useful for debugging."
                           (usocket:socket-stream connection))
                         (scheme (uri-scheme uri)))
                    (declare (type string scheme))
-                   (when read-timeout
+;; ccl: no function (setf socket-option)
+;; lw: no function fd-of (usocket) - error printing stream
+;;  clozure lispworks
+                   (when (and read-timeout
+                              (not (find :usocket-iolib *features*)))
                      #+lispworks(setf (stream:stream-read-timeout stream) read-timeout)
                      #-lispworks(setf (usocket:socket-option connection :receive-timeout) read-timeout))
                    (when (socks5-proxy-p proxy-uri)
