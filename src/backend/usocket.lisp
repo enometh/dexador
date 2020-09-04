@@ -529,7 +529,11 @@ names the Lisp condition)."
                    (declare (type string scheme))
                    (unwind-protect
                         (progn
-                          (when read-timeout
+;; ccl: no function (setf socket-option)
+;; lw: no function fd-of (usocket) - error printing stream
+;;  clozure lispworks
+			  (when (and read-timeout
+				     (not (find :usocket-iolib *features*)))
                             #+lispworks(setf (stream:stream-read-timeout stream) read-timeout)
                             #-lispworks(setf (usocket:socket-option connection :receive-timeout) read-timeout))
                           (when (socks5-proxy-p proxy-uri)
