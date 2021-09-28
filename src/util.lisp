@@ -113,7 +113,11 @@
 (defun write-header-field (name buffer)
   (fast-write-sequence (if (typep name 'octets)
                            name
-                           (ascii-string-to-octets (string-capitalize name)))
+			   (ascii-string-to-octets
+			    (etypecase name
+			      (string name)
+			      (keyword
+			       (string-capitalize name)))))
                        buffer))
 
 (defun write-header-value (value buffer)
