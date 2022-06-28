@@ -735,6 +735,14 @@ keeping the auth scheme so the output is still useful for debugging."
                                                :uri uri
                                                :method method)))
                     (when verbose
+		      (when *force-verbose*
+ 			(format t ">>> [~A] ~A ~A~%"
+ 				(multiple-value-bind (second minute hour date month year weekday)
+ 				    (decode-universal-time (get-universal-time) 0)
+ 				  (format nil "~A, ~2,'0d-~2,'0d-~4,'0d ~2,'0d:~2,'0d:~2,'0d GMT"
+ 					  (aref #("Mon" "Tue" "Wed" "Thu" "Fri" "Sat" "Sun") weekday)
+ 					  date month year hour minute second))
+ 				method uri))
                       (print-verbose-data :outgoing first-line-data headers-data cookie-headers +crlf+)
                       (print-verbose-data :incoming response-headers-data))
                     (when cookie-jar
