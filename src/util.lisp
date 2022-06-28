@@ -23,6 +23,7 @@
            :ascii-string-to-octets
            :+crlf+
            :*default-user-agent*
+           :*force-default-user-agent*
            :write-first-line
            :write-header
            :with-header-output
@@ -80,6 +81,9 @@
 
   (declaim (type octets +crlf+))
   (defvar +crlf+ (ascii-string-to-octets (format nil "~C~C" #\Return #\Newline))))
+
+(eval-when (:compile-toplevel :load-toplevel :execute)
+  (defvar *force-default-user-agent* "Mozilla/5.0 ()"))
 
 (eval-when (:compile-toplevel :load-toplevel :execute)
   (defparameter *dexador-version*
