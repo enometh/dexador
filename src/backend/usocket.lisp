@@ -552,7 +552,7 @@
                             (write-header name value)))
                       (values)))
                (with-header-output (buffer)
-                 (write-header* :user-agent #.*default-user-agent*)
+                 (write-header* :user-agent (or *force-default-user-agent* #.*default-user-agent*))
                  (write-header* :host (uri-authority uri))
                  (write-header* :accept "*/*")
                  (cond
