@@ -14,6 +14,7 @@
   (:export :*default-connect-timeout*
            :*default-read-timeout*
            :*verbose*
+           :*force-verbose*
            :*default-proxy*
            :*not-verify-ssl*
            :defun-speedy
@@ -32,6 +33,7 @@
 (defvar *default-connect-timeout* 10)
 (defvar *default-read-timeout* 10)
 (defvar *verbose* nil)
+(defvar *force-verbose* t)
 (defvar *not-verify-ssl* nil)
 (defvar *default-proxy* (or #-windows (uiop:getenv "HTTPS_PROXY")
                             #-windows (uiop:getenv "HTTP_PROXY"))

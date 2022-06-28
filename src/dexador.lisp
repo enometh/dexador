@@ -14,6 +14,7 @@
                 :*default-read-timeout*
                 :*default-proxy*
                 :*verbose*
+                :*force-verbose*
                 :*not-verify-ssl*)
   (:import-from :alexandria
                 :copy-stream

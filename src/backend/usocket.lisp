@@ -463,6 +463,9 @@ keeping the auth scheme so the output is still useful for debugging."
                       connect-timeout ca-path)
            (type real version)
            (type fixnum max-redirects))
+  (when *force-verbose*
+    (unless verbose
+      (setq verbose t)))
   (with-content-caches
   (labels ((make-new-connection (uri)
              (restart-case
