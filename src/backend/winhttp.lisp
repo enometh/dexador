@@ -109,7 +109,8 @@
                             want-stream
                             proxy
                             (insecure *not-verify-ssl*)
-                            ca-path)
+                            ca-path
+		&allow-other-keys)
   (declare (ignore version use-connection-pool
                    ssl-key-file ssl-cert-file ssl-key-password
                    stream verbose

@@ -506,6 +506,7 @@ names the Lisp condition)."
                             (proxy *default-proxy*)
                             (insecure *not-verify-ssl*)
                             ca-path
+			    &allow-other-keys
                             &aux
                             (proxy-uri (and proxy (quri:uri proxy)))
                             (original-user-supplied-stream stream)
