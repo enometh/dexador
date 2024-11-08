@@ -455,6 +455,7 @@ keeping the auth scheme so the output is still useful for debugging."
                             (proxy *default-proxy*)
                             (insecure *not-verify-ssl*)
                             ca-path
+			    &allow-other-keys
                             &aux
                             (proxy-uri (and proxy (quri:uri proxy)))
                             (original-user-supplied-stream stream)
