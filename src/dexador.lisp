@@ -89,7 +89,8 @@
 	      (max-redirects 5) force-binary force-string want-stream content
 	      ssl-key-file ssl-cert-file ssl-key-password stream
 	      (verbose dexador.util:*verbose*) (proxy dexador.util:*default-proxy*)
-	      (insecure dexador.util:*not-verify-ssl*) ca-path)
+	      (insecure dexador.util:*not-verify-ssl*) ca-path
+	      &allow-other-keys)
   "Make a GET request to URI and return
     (values body-or-stream status response-headers uri &optional opaque-socket-stream)
 
@@ -129,7 +130,8 @@
 	       force-binary force-string want-stream ssl-key-file ssl-cert-file
 	       ssl-key-password stream (verbose dexador.util:*verbose*)
 	       (proxy dexador.util:*default-proxy*)
-	       (insecure dexador.util:*not-verify-ssl*) ca-path)
+	       (insecure dexador.util:*not-verify-ssl*) ca-path
+	       &allow-other-keys)
   (declare (ignorable version content headers basic-auth bearer-auth cookie-jar keep-alive
 		      use-connection-pool connect-timeout read-timeout force-binary
 		      force-string want-stream ssl-key-file ssl-cert-file ssl-key-password
@@ -144,7 +146,8 @@
 	       ssl-key-file ssl-cert-file ssl-key-password stream
 	       (verbose dexador.util:*verbose*)
 	       (proxy dexador.util:*default-proxy*)
-	       (insecure dexador.util:*not-verify-ssl*) ca-path)
+	       (insecure dexador.util:*not-verify-ssl*) ca-path
+	       &allow-other-keys)
   (declare (ignorable version headers basic-auth bearer-auth cookie-jar connect-timeout read-timeout
 		      max-redirects ssl-key-file ssl-cert-file ssl-key-password stream
 		      verbose proxy insecure ca-path))
@@ -159,7 +162,8 @@
 	      ssl-key-password stream
 	      (verbose dexador.util:*verbose*)
 	      (proxy dexador.util:*default-proxy*)
-	      (insecure dexador.util:*not-verify-ssl*) ca-path)
+	      (insecure dexador.util:*not-verify-ssl*) ca-path
+	      &allow-other-keys)
   (declare (ignorable version content headers basic-auth bearer-auth cookie-jar keep-alive
 		      use-connection-pool connect-timeout read-timeout force-binary
 		      force-string want-stream ssl-key-file ssl-cert-file ssl-key-password
@@ -175,7 +179,8 @@
 		ssl-key-password stream
 		(verbose dexador.util:*verbose*)
 		(proxy dexador.util:*default-proxy*)
-		(insecure dexador.util:*not-verify-ssl*) ca-path)
+		(insecure dexador.util:*not-verify-ssl*) ca-path
+		&allow-other-keys)
   (declare (ignorable version content headers basic-auth bearer-auth cookie-jar keep-alive
 		      use-connection-pool connect-timeout read-timeout force-binary
 		      force-string want-stream ssl-key-file ssl-cert-file
@@ -191,7 +196,8 @@
                  ssl-key-file ssl-cert-file ssl-key-password stream
 		 (verbose dexador.util:*verbose*)
 		 (proxy dexador.util:*default-proxy*)
-		 (insecure dexador.util:*not-verify-ssl*) ca-path)
+		 (insecure dexador.util:*not-verify-ssl*) ca-path
+		 &allow-other-keys)
   (declare (ignorable version headers basic-auth bearer-auth cookie-jar keep-alive use-connection-pool
 		      connect-timeout read-timeout force-binary force-string want-stream
 		      ssl-key-file ssl-cert-file ssl-key-password stream verbose proxy
@@ -208,7 +214,8 @@
 		ssl-key-password stream
 		(verbose dexador.util:*verbose*)
 		(proxy dexador.util:*default-proxy*)
-		(insecure dexador.util:*not-verify-ssl*) ca-path)
+		(insecure dexador.util:*not-verify-ssl*) ca-path
+		&allow-other-keys)
   (declare (ignorable version headers basic-auth bearer-auth cookie-jar keep-alive use-connection-pool
 		      connect-timeout read-timeout max-redirects ssl-key-file ssl-cert-file
 		      ssl-key-password stream verbose proxy insecure ca-path))
