@@ -505,6 +505,7 @@ names the Lisp condition)."
                             want-stream
                             (proxy *default-proxy*)
                             (insecure *not-verify-ssl*)
+			    range
                             ca-path
 			    &allow-other-keys
                             &aux
@@ -650,6 +651,13 @@ names the Lisp condition)."
                  ;; RFC 9110 section 7.2: Host is host[:port], without userinfo.
                  (write-header* :host (uri-authority (quri:copy-uri uri :userinfo nil)))
                  (write-header* :accept "*/*")
+		 (cond (range
+			(unless (and (listp range)
+				     (integerp (first range))
+				     (integerp (second range))
+				     (<= (first range) (second range)))
+			  (error "RANGE parameter must be specified as list of two integers, with the second larger or equal to the first"))
+			(write-header* :range (format nil "bytes=~A-~A" (first range) (second range)))))
                  (cond
                    ((and keep-alive
                          (= (the real version) 1.0))
