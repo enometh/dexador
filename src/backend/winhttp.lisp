@@ -109,6 +109,7 @@
                             want-stream
                             proxy
                             (insecure *not-verify-ssl*)
+		range
                             ca-path
 		&allow-other-keys)
   (declare (ignore version use-connection-pool
@@ -130,6 +131,13 @@
                                      (not multipart-p))))
          (user-agent
            (cdr (find :user-agent headers :key #'car :test #'string-equal))))
+    (cond (range
+	   (unless (and (listp range)
+			(integerp (first range))
+			(integerp (second range))
+			(<= (first range) (second range)))
+	     (error "RANGE parameter must be specified as list of two integers, with the second larger or equal to the first"))
+	   (write-header* :range (format nil "bytes=~A-~A" (first range) (second range)))))
     (multiple-value-bind (content detected-content-type)
         (convert-content content multipart-p form-urlencoded-p (cdr content-type))
       (when detected-content-type

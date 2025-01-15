@@ -61,6 +61,7 @@
                          want-stream
                          proxy
                          insecure
+		range
                          ca-path)
   (declare (ignore method version
                    content headers
@@ -76,6 +77,7 @@
                    want-stream
                    proxy
                    insecure
+		   range
                    ca-path))
   (ecase *dexador-backend*
     (:usocket (apply #'uiop:symbol-call '#:dexador.backend.usocket '#:request uri args))
