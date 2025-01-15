@@ -454,6 +454,7 @@ keeping the auth scheme so the output is still useful for debugging."
                             want-stream
                             (proxy *default-proxy*)
                             (insecure *not-verify-ssl*)
+			    range
                             ca-path
 			    &allow-other-keys
                             &aux
@@ -586,6 +587,13 @@ keeping the auth scheme so the output is still useful for debugging."
                  (write-header* :user-agent (or *force-default-user-agent* #.*default-user-agent*))
                  (write-header* :host (uri-authority uri))
                  (write-header* :accept "*/*")
+		 (cond (range
+			(unless (and (listp range)
+				     (integerp (first range))
+				     (integerp (second range))
+				     (<= (first range) (second range)))
+			  (error "RANGE parameter must be specified as list of two integers, with the second larger or equal to the first"))
+			(write-header* :range (format nil "bytes=~A-~A" (first range) (second range)))))
                  (cond
                    ((and keep-alive
                          (= (the real version) 1.0))
