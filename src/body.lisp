@@ -37,7 +37,7 @@
   (let ((charset (or (and content-type
                           (detect-charset content-type body))
                      default-charset))
-        (babel-encodings:*suppress-character-coding-errors* t))
+        (babel-encodings:*suppress-character-coding-errors* nil))
     (if charset
         (handler-case
             (if (streamp body)
