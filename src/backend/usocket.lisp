@@ -82,12 +82,25 @@
                 :curry)
   (:import-from :uiop)
   (:export :request
+           :*loose-crlf*
            :*ca-bundle*))
 (in-package :dexador.backend.usocket)
 
 (defparameter *ca-bundle* nil)
 
+(defvar *loose-crlf* t
+  "If Non-NIL be lax about enforcing crlf in server headers.
+i.e. allow server headers to be lf instead of crlf. also see
+chunga:*accept-bogus-eols*.")
+
+(defun-speedy read-until-eof (stream)
+  (with-fast-output (buf)
+    (loop for byte of-type (or (unsigned-byte 8) null) = (read-byte stream nil nil)
+          while byte
+          do (fast-write-byte byte buf))))
+
 (defun-speedy read-until-crlf*2 (stream)
+  ;madhu 260201 - read until crlf2 or lf2
   (with-fast-output (buf)
     (tagbody
      read-cr
@@ -96,7 +109,11 @@
                do (fast-write-byte byte buf)
              else
                do (go eof)
-             until (= byte (char-code #\Return)))
+             until (if (not *loose-crlf*)
+		       (= byte (char-code #\Return))
+		       (or (if (= byte (char-code #\Newline))
+				  (go read-lf2))
+			      (= byte (char-code #\Return)))))
 
      read-lf
        (let ((next-byte (read-byte stream nil nil)))
@@ -134,7 +151,8 @@
          (locally (declare (type (unsigned-byte 8) next-byte))
            (cond
              ((= next-byte (char-code #\Newline))
-              (fast-write-byte next-byte buf))
+              (fast-write-byte next-byte buf)
+	      (if *loose-crlf* (go eof)))
              ((= next-byte (char-code #\Return))
               (fast-write-byte next-byte buf)
               (go read-lf))
@@ -201,7 +219,10 @@
        (setq body +empty-body+))
       (T
        (setq body-data (make-output-buffer))
-       (loop for buf of-type octets = (read-until-crlf*2 stream)
+
+       (loop for buf of-type octets = (if (not *loose-crlf*)
+					   (read-until-crlf*2 stream)
+					   (read-until-eof stream))
              do (funcall parser buf)
              until (or finishedp
                        (zerop (length buf)))
@@ -848,4 +869,7 @@
                                                  wrapped-stream)))))))
                       (finalize-connection stream (gethash "connection" response-headers) uri)
                       (setq stream nil)))))
-          (when stream (close stream))))))))
+          (when stream
+	    (if (not *loose-crlf*)
+		(close stream)
+		(close stream :abort t)))))))))
