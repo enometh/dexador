@@ -178,6 +178,7 @@ chunga:*accept-bogus-eols*.")
          (parser (make-parser http
                               :header-callback
                               (lambda (headers)
+;;				(break)
                                 (setq header-finished-p t
                                       content-length (gethash "content-length" headers)
                                       transfer-encoding-p (gethash "transfer-encoding" headers))
@@ -196,7 +197,9 @@ chunga:*accept-bogus-eols*.")
       (declare (type octets buf))
       (when collect-headers
         (fast-write-sequence buf headers-data))
-      (funcall parser buf))
+      (funcall parser buf)
+      ;;(break)
+      )
     (unless header-finished-p
       (error "maybe invalid header"))
     (cond
@@ -873,3 +876,4 @@ chunga:*accept-bogus-eols*.")
 	    (if (not *loose-crlf*)
 		(close stream)
 		(close stream :abort t)))))))))
+
