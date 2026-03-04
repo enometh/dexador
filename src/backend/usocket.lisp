@@ -180,6 +180,7 @@ chunga:*accept-bogus-eols*.")
   (make-array 0 :element-type '(unsigned-byte 8)))
 
 (defun read-response (stream has-body collect-headers read-body on-head)
+  (declare (optimize (speed 0) (safety 3) (debug 3)))
   (let* ((http (make-http-response))
          body
          body-data
@@ -192,6 +193,7 @@ chunga:*accept-bogus-eols*.")
          (parser (make-parser http
                               :header-callback
                               (lambda (headers)
+;;				(break)
                                 (setq header-finished-p t
                                       content-length (gethash "content-length" headers)
                                       transfer-encoding-p (gethash "transfer-encoding" headers))
@@ -210,7 +212,9 @@ chunga:*accept-bogus-eols*.")
       (declare (type octets buf))
       (when collect-headers
         (fast-write-sequence buf headers-data))
-      (funcall parser buf))
+      (funcall parser buf)
+      ;;(break)
+      )
     (unless header-finished-p
       ;; The connection was closed before the end of the response head.
       (error 'end-of-file :stream stream))
