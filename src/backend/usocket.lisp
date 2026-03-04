@@ -171,6 +171,7 @@ chunga:*accept-bogus-eols*.")
   (make-array 0 :element-type '(unsigned-byte 8)))
 
 (defun read-response (stream has-body collect-headers read-body)
+  (declare (optimize (speed 0) (safety 3) (debug 3)))
   (let* ((http (make-http-response))
          body
          body-data
@@ -183,6 +184,7 @@ chunga:*accept-bogus-eols*.")
          (parser (make-parser http
                               :header-callback
                               (lambda (headers)
+;;				(break)
                                 (setq header-finished-p t
                                       content-length (gethash "content-length" headers)
                                       transfer-encoding-p (gethash "transfer-encoding" headers))
@@ -201,7 +203,9 @@ chunga:*accept-bogus-eols*.")
       (declare (type octets buf))
       (when collect-headers
         (fast-write-sequence buf headers-data))
-      (funcall parser buf))
+      (funcall parser buf)
+      ;;(break)
+      )
     (unless header-finished-p
       (error "maybe invalid header"))
     (cond
@@ -922,3 +926,4 @@ keeping the auth scheme so the output is still useful for debugging."
 	    (if (not *loose-crlf*)
 		(close stream)
 		(close stream :abort t)))))))))
+
