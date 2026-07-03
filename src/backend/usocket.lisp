@@ -605,7 +605,14 @@ keeping the auth scheme so the output is still useful for debugging."
                               (null (cdr content-length)))))
            (first-line-data
              (with-fast-output (buffer)
-               (write-first-line method uri version buffer)))
+               (if (and proxy-uri (not (string= (uri-scheme uri) "https")))
+                   (fast-write-sequence
+                    (ascii-string-to-octets
+                     (format nil "~A ~A HTTP/~A~C~C"
+                             method (quri:render-uri uri) version
+                             #\Return #\Newline))
+                    buffer)
+                   (write-first-line method uri version buffer))))
            (headers-data
              (flet ((write-header* (name value)
                       (let ((header (assoc name headers :test #'string-equal)))
